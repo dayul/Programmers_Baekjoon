@@ -1,18 +1,22 @@
 function solution(participant, completion) {
     var answer = '';
-    var com = new Map();
     
-    // 완주자 이름별로 카운트하기 ({완주자 : count})
-    for(c of completion) {
-        com.set(c, (com.get(c) || 0) + 1);
+    const p = new Map();
+    // 동명이인이 있을 수도 있으므로, 명수까지 체크
+    for(const name of participant) {
+      p.set(name, (p.get(name) ?? 0) + 1);
     }
-    
-    // 참가자 나올 때마다 카운트 - 1
-    for(p of participant) {
-        if(com.has(p) && com.get(p) > 0)
-            com.set(p, com.get(p) - 1);
-        else answer = p;
+
+    // 완주자가 나오면 빼기
+    for(const name of completion) {
+      p.set(name, p.get(name) - 1);
     }
-    
-    return answer;
+
+    // 완주하지 못한 선수 확인하기
+    for(const name of participant) {
+      if(p.get(name) !== 0) {
+        answer = name;
+        return answer;
+      }
+    }
 }
